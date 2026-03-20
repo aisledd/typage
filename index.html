@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanks, you're in</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+    .box {
+      background: #f6f6f6;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      word-break: break-all;
+    }
+    button {
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .small {
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Thanks, you're in.</h1>
+  <p>I really appreciate you signing up.</p>
+  <p>
+    Want earlier access? Share your personal referral link with friends who might also want an easier way to decide, shop, and cook.
+  </p>
+
+  <h2>Your referral link</h2>
+  <div class="box" id="referralLink">Loading...</div>
+  <button onclick="copyReferralLink()">Copy link</button>
+
+  <h2>Referral rewards</h2>
+  <p>1 referral — move up the waitlist</p>
+  <p>3 referrals — priority beta access</p>
+  <p>5 referrals — guaranteed early access</p>
+  <p>10 referrals — founding tester status and direct input on future features</p>
+
+  <p class="small" id="status"></p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const respondentId = params.get("rid");
+
+    const referralBase = "https://tally.so/r/ZjJX1y";
+    const referralLink = respondentId
+      ? `${referralBase}?ref=${encodeURIComponent(respondentId)}`
+      : referralBase;
+
+    document.getElementById("referralLink").textContent = referralLink;
+
+    if (!respondentId) {
+      document.getElementById("status").textContent =
+        "Referral ID not found in the URL. Check your Tally redirect setup.";
+    }
+
+    function copyReferralLink() {
+      navigator.clipboard.writeText(referralLink).then(() => {
+        document.getElementById("status").textContent = "Referral link copied.";
+      }).catch(() => {
+        document.getElementById("status").textContent = "Could not copy automatically. Please copy it manually.";
+      });
+    }
+  </script>
+</body>
+</html>
